@@ -1,16 +1,16 @@
 {
   "schema_version": "3.0.0-lvsea",
-  "generated_at": "2026-10-08",
+  "generated_at": "2026-12-31",
   "package": {
     "name": "lvsea-tishici",
-    "version": "0.3.3",
+    "version": "0.4.0",
     "owner": "海洋哥 / lhylvsea",
     "maturity_tier": "governed",
     "lifecycle_stage": "library",
-    "upstream_inspiration": "https://github.com/nidhinjs/prompt-master; https://github.com/Luban-Labs/pp; https://github.com/wangmian0/prompt-opt; https://github.com/getsentry/skills/tree/main/skills/prompt-optimizer; https://github.com/joeseesun/qiaomu-meta-skill; https://github.com/yaojingang/yao-meta-skill"
+    "upstream_inspiration": "https://github.com/nidhinjs/prompt-master; https://github.com/Luban-Labs/pp; https://github.com/wangmian0/prompt-opt; https://github.com/getsentry/skills/tree/main/skills/prompt-optimizer; https://github.com/joeseesun/qiaomu-meta-skill; https://github.com/yaojingang/yao-meta-skill; https://github.com/stanfordnlp/dspy"
   },
   "intent": {
-    "description": "中文提示词工程与提示词库路由 Skill。仅在用户显式调用 /lvsea-tishici 或 $lvsea-tishici，或明确要求把粗略目标、已有 Prompt、提示词库条目或场景草稿生成、优化、改写、迁移成可复制的工程化 AI 提示词时使用。内置 Lyra“解构—诊断—开发—交付”，支持详细/基础模式、提示词库路由、七类场景，以及 Claude/GPT/Cursor/Midjourney/通用大模型、代码代理、图像/视频模型和工作流 AI；视频提示词联合 Seedance 的 seedance-prompt 与真实感 realistic-video-prompting，并采用稳定性预算；显式调用含 Web/web/HTML/html/网页/网站信号时进入 Web/HTML 路由；不用于直接执行提示词、普通问答、翻译、摘要、代码修复、切换 prompt-level 档位、扫描本机收藏目录或只改 README。",
+    "description": "中文提示词工程与提示词库路由 Skill。仅在显式调用 /lvsea-tishici 或 $lvsea-tishici，或明确要求将目标、Prompt、库条目或草稿生成、优化、改写、迁移为可复制的 AI 提示词时使用。支持 Lyra 详细/基础模式、七类场景、DSPy 样例优化、Claude/GPT/Cursor/Midjourney/通用大模型、代码代理、图像/视频和工作流 AI。视频提示词联合 Seedance 与真实感路由；显式调用含 Web/HTML/网页/网站时叠加 Web 规则。排除普通问答、翻译、摘要、执行原任务、代码修复、切换 prompt-level、扫描收藏目录或只改 README。",
     "job_to_be_done": "将一段粗略目标、需求或已有 Prompt 转化为可直接复制、平台适配、边界清晰、可验收的工程化 AI 提示词。",
     "target_users": [
       "中文 AI 工具使用者",
@@ -32,7 +32,8 @@
       "optional explicit diff when requested",
       "mode-specific change notes and usage guidance",
       "prompt-library candidate routing",
-      "scene-based prompt optimization with a compact change list"
+      "scene-based prompt optimization with a compact change list",
+      "optional DSPy prompt and holdout comparison"
     ],
     "exclusions": [
       "direct task execution",
@@ -48,6 +49,8 @@
   },
   "triggers": {
     "should_trigger": [
+      "$lvsea-tishici 用 DSPy 离线优化工单分类提示词，不调用模型",
+      "请用 DSPy 根据标注样例自动优化字段提取提示词，比较新旧版本",
       "/lvsea-tishici 把下面的制造现场安全培训想法生成适合 Claude 的工程化提示词",
       "$lvsea-tishici 优化我的产品发布目标，输出可复制的 GPT 提示词",
       "请把这个粗略目标转换成通用大模型可以直接使用的工程化提示词",
@@ -60,6 +63,7 @@
       "$lvsea-tishici 为本地网页管理系统生成一个可直接交给代码代理的提示词，先锁定源码真源、正式数据和响应式验收"
     ],
     "should_not_trigger": [
+      "DSPy 是什么？它和普通提示词有什么区别？",
       "帮我总结这份生产报告",
       "把这段英文翻译成中文",
       "请讲解什么是提示词工程",
@@ -67,6 +71,7 @@
       "直接修复这个 Python 代码错误"
     ],
     "near_neighbor": [
+      "安装 DSPy 并检查 Python 版本",
       "只要一个提示词模板，不要生成 Skill",
       "修改 README 的措辞，不创建 Skill",
       "把一次性答案写得更通顺",
@@ -91,6 +96,7 @@
   },
   "resources": {
     "references": [
+      "references/dspy-optimization.md",
       "references/lyra-method.md",
       "references/model-routing.md",
       "references/output-contract.md",
@@ -103,6 +109,7 @@
     ],
     "scripts": [
       "scripts/context_sizer.py",
+      "scripts/dspy_optimize.py",
       "scripts/export_skill_ir.py",
       "scripts/publish_skill.py",
       "scripts/release_check.py",
@@ -111,6 +118,7 @@
       "scripts/validate_skill.py"
     ],
     "evals": [
+      "evals/dspy-example.json",
       "evals/trigger_cases.json"
     ],
     "reports": [
@@ -127,11 +135,11 @@
   "risk": {
     "output_risk": "medium",
     "execution_risk": "low",
-    "trust_boundary": "prompt-generation-only",
+    "trust_boundary": "prompt generation; opt-in text-only model evaluation on approved examples, no tools or task execution",
     "permissions": {
-      "network": "none at runtime; public source review and GitHub publication only in maintainer workflow",
+      "network": "none by default; only approved model requests for COPRO; public source review and publication in maintainer workflow",
       "file_write": "none at runtime; package scripts write only reports when explicitly run",
-      "subprocess": "none at runtime; publication scripts require explicit invocation",
+      "subprocess": "only the bundled optimizer on an explicit DSPy request; publication scripts require separate invocation",
       "secrets": "never include credentials in generated prompts or public artifacts"
     }
   },
@@ -140,7 +148,7 @@
     "maturity": "governed",
     "lifecycle_stage": "library",
     "review_cadence": "quarterly",
-    "review_due": "2027-01-08",
+    "review_due": "2027-03-31",
     "rollback_boundary": "feature branch and immutable semver release; local sync is recoverable"
   },
   "portability": {
@@ -170,9 +178,9 @@
       "generated_public_claims": "evidence-bound"
     },
     "permissions": {
-      "network": "none during prompt generation",
+      "network": "none by default; COPRO requires explicit approval of model, inputs and budget",
       "file_write": "none during prompt generation",
-      "subprocess": "none during prompt generation",
+      "subprocess": "only the bundled Python optimizer on an explicit DSPy request",
       "interactive": "ask only when target-tool capability materially changes the prompt"
     },
     "degradation": {

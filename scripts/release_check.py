@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -122,7 +123,7 @@ def evaluate(root: Path, phase: str, run_tests: bool, install_check: bool) -> di
     gate(gates, "clean_worktree", dirty_status, {"dirty": dirty})
 
     if run_tests:
-        tests = run(["python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], root, timeout=300)
+        tests = run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"], root, timeout=300)
         gate(gates, "unit_tests", "pass" if tests["ok"] else "block", tests)
     else:
         gate(gates, "unit_tests", "warn", {"missing_evidence": "rerun with --run-tests"})

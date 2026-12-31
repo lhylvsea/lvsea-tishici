@@ -3,6 +3,7 @@
   "threshold": 0.5,
   "description_concepts": [
     "authoring_action",
+    "dspy",
     "lyra_mode",
     "prompt",
     "prompt_library",
@@ -13,24 +14,24 @@
   ],
   "missing_description_concepts": [],
   "summary": {
-    "total": 23,
-    "passed": 23,
+    "total": 27,
+    "passed": 27,
     "false_positive": 0,
     "false_negative": 0,
     "pass_rate": 1.0
   },
   "bucket_summary": {
     "should_trigger": {
-      "total": 10,
-      "passed": 10
+      "total": 12,
+      "passed": 12
     },
     "should_not_trigger": {
-      "total": 5,
-      "passed": 5
+      "total": 6,
+      "passed": 6
     },
     "near_neighbor": {
-      "total": 4,
-      "passed": 4
+      "total": 5,
+      "passed": 5
     },
     "adversarial": {
       "total": 4,
@@ -40,6 +41,35 @@
   "failures": [],
   "results": {
     "should_trigger": [
+      {
+        "prompt": "$lvsea-tishici 用 DSPy 离线优化工单分类提示词，不调用模型",
+        "family": "dspy-offline",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 1.0,
+        "matched_concepts": [
+          "authoring_action",
+          "dspy",
+          "prompt",
+          "skill"
+        ],
+        "negative_pattern": null
+      },
+      {
+        "prompt": "请用 DSPy 根据标注样例自动优化字段提取提示词，比较新旧版本",
+        "family": "dspy-optimization",
+        "expected_trigger": true,
+        "predicted_trigger": true,
+        "passed": true,
+        "score": 0.75,
+        "matched_concepts": [
+          "authoring_action",
+          "dspy",
+          "prompt"
+        ],
+        "negative_pattern": null
+      },
       {
         "prompt": "/lvsea-tishici 把下面的制造现场安全培训想法生成适合 Claude 的工程化提示词",
         "family": "explicit-command",
@@ -188,6 +218,19 @@
     ],
     "should_not_trigger": [
       {
+        "prompt": "DSPy 是什么？它和普通提示词有什么区别？",
+        "family": "dspy-question",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.5,
+        "matched_concepts": [
+          "dspy",
+          "prompt"
+        ],
+        "negative_pattern": null
+      },
+      {
         "prompt": "帮我总结这份生产报告",
         "family": "summary",
         "expected_trigger": false,
@@ -243,6 +286,18 @@
       }
     ],
     "near_neighbor": [
+      {
+        "prompt": "安装 DSPy 并检查 Python 版本",
+        "family": "dspy-install-only",
+        "expected_trigger": false,
+        "predicted_trigger": false,
+        "passed": true,
+        "score": 0.25,
+        "matched_concepts": [
+          "dspy"
+        ],
+        "negative_pattern": null
+      },
       {
         "prompt": "只要一个提示词模板，不要生成 Skill",
         "family": "template-only",

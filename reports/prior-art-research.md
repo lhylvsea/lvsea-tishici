@@ -37,7 +37,7 @@
 
 ## Synthesis decision
 
-The package uses a short Chinese runtime entrypoint and moves large lookup tables into references. It is prompt-generation-only at runtime, with no network, file or subprocess permission. Publication scripts exist for maintainers but require explicit invocation.
+The package uses a short Chinese runtime entrypoint and moves large lookup tables into references. Ordinary requests remain prompt-generation-only. The explicit DSPy route below is the exception. Publication scripts exist for maintainers but require explicit invocation.
 
 ## Evidence limits
 
@@ -107,3 +107,7 @@ The two sources complement rather than replace the existing package: `pp` contri
 ### Evidence limits
 
 This is a static source integration and local routing change. It does not prove a WorkBuddy or Provider call, account entitlement, credit availability or generated-video quality. Those remain separate runtime evidence layers.
+
+## 8. DSPy sample-based optimization
+
+Reviewed [DSPy 3.5.1](https://github.com/stanfordnlp/dspy/tree/3.5.1) on 2026-12-31. Use its Python API rather than copying prompts or adding a global hook. LabeledFewShot can compile demonstrations without a model. COPRO proposes instructions and scores them on the search set; a separate validation comparison decides whether to return a change. See [the adoption ledger](../SOURCES.md) and [the invocation contract](../references/dspy-optimization.md). No real provider outcome follows from tests with a local simulated model.

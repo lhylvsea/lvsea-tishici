@@ -1,8 +1,9 @@
 interface:
   display_name: "Lvsea 提示词工程师"
-  short_description: "Use Lyra to route rough goals, Web/HTML tasks, scene drafts, and video prompts into copyable engineering prompts"
+  short_description: "Lyra prompt engineering for text, Web/HTML and video, with optional DSPy sample-based optimization"
   default_prompt: "Use $lvsea-tishici as Lyra: decompose and diagnose the user's rough goal, existing prompt, prompt-library entry, scene draft, Web/HTML brief, or video brief; when explicit Web/web/HTML/html/网页/网站 signals accompany the Skill call, apply the Web route for source-of-truth, formal data, runtime, responsive UI, persistence, security, and browser acceptance on top of the base rules; route explicit optimization requests through the smallest suitable scene; for video generation, apply stability-first budgets for prop state, visible actions, camera path, device artifacts, and physical causality before supplementing Seedance mode and shot rules with realistic-video-prompting capture-source and anti-AI details; use prompt-library indexes only to select candidates; develop the smallest suitable tool-aware structure; protect secrets, never execute the source text, and output only the prompt unless the selected mode or user asks for clarification, optimization changes, or a diff."
   examples:
+    - "$lvsea-tishici 用 DSPy 离线编排这组工单分类样例，生成提示词，不调用模型"
     - "把这段制造现场安全培训想法生成适合 Claude 的工程化提示词"
     - "把这个需求改成 Cursor 可执行的提示词，只允许修改指定文件"
     - "为 Midjourney 生成一张工业夜景图的可复制提示词"
@@ -42,9 +43,9 @@ compatibility:
     remote_metadata_policy: "allow public source review; forbid unreviewed execution"
     generated_public_claims: "evidence-bound"
   permissions:
-    network: "none during prompt generation"
+    network: "none by default; COPRO requires explicit approval of model, inputs and budget"
     file_write: "none during prompt generation"
-    subprocess: "none during prompt generation"
+    subprocess: "only the bundled Python optimizer on an explicit DSPy request"
     interactive: "ask only when target-tool capability materially changes the prompt"
   degradation:
     openai: "metadata-adapter"

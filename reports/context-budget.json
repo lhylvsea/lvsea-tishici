@@ -1,39 +1,44 @@
 {
   "ok": true,
   "status": "pass",
-  "reason": "root SKILL.md is 13995 bytes within production budget",
+  "reason": "root SKILL.md is 13338 bytes within production budget",
   "tier": "production",
-  "root_skill_bytes": 13995,
+  "root_skill_bytes": 13338,
   "root_budget_bytes": {
     "root_warn": 14000,
     "root_block": 20000
   },
   "resource_bytes": {
-    "references": 64642,
-    "scripts": 58682,
-    "evals": 5139,
-    "reports": 43437
+    "references": 68681,
+    "scripts": 66175,
+    "evals": 6425,
+    "reports": 46019
   },
-  "total_measured_bytes": 185895,
+  "total_measured_bytes": 200638,
   "files": [
     {
+      "path": "references/dspy-optimization.md",
+      "bytes": 4584,
+      "on_demand": true
+    },
+    {
       "path": "references/lyra-method.md",
-      "bytes": 5766,
+      "bytes": 5639,
       "on_demand": true
     },
     {
       "path": "references/model-routing.md",
-      "bytes": 5002,
+      "bytes": 4944,
       "on_demand": true
     },
     {
       "path": "references/output-contract.md",
-      "bytes": 4136,
+      "bytes": 4077,
       "on_demand": true
     },
     {
       "path": "references/patterns.md",
-      "bytes": 6196,
+      "bytes": 6114,
       "on_demand": true
     },
     {
@@ -43,12 +48,12 @@
     },
     {
       "path": "references/prompt-opt-routing.md",
-      "bytes": 4327,
+      "bytes": 4551,
       "on_demand": true
     },
     {
       "path": "references/templates.md",
-      "bytes": 16989,
+      "bytes": 16546,
       "on_demand": true
     },
     {
@@ -63,77 +68,87 @@
     },
     {
       "path": "scripts/context_sizer.py",
-      "bytes": 3484,
+      "bytes": 3391,
+      "on_demand": false
+    },
+    {
+      "path": "scripts/dspy_optimize.py",
+      "bytes": 8814,
       "on_demand": false
     },
     {
       "path": "scripts/export_skill_ir.py",
-      "bytes": 7985,
+      "bytes": 7789,
       "on_demand": false
     },
     {
       "path": "scripts/publish_skill.py",
-      "bytes": 17776,
+      "bytes": 17411,
       "on_demand": false
     },
     {
       "path": "scripts/release_check.py",
-      "bytes": 10615,
+      "bytes": 10419,
       "on_demand": false
     },
     {
       "path": "scripts/runtime.py",
-      "bytes": 1917,
+      "bytes": 1854,
       "on_demand": false
     },
     {
       "path": "scripts/trigger_eval.py",
-      "bytes": 6301,
+      "bytes": 6139,
       "on_demand": false
     },
     {
       "path": "scripts/validate_skill.py",
-      "bytes": 10604,
+      "bytes": 10358,
+      "on_demand": false
+    },
+    {
+      "path": "evals/dspy-example.json",
+      "bytes": 747,
       "on_demand": false
     },
     {
       "path": "evals/trigger_cases.json",
-      "bytes": 5139,
+      "bytes": 5678,
       "on_demand": false
     },
     {
       "path": "reports/context-budget.json",
-      "bytes": 3101,
+      "bytes": 2960,
       "on_demand": true
     },
     {
       "path": "reports/creation-handoff.md",
-      "bytes": 6486,
+      "bytes": 6891,
       "on_demand": true
     },
     {
       "path": "reports/output-evidence.json",
-      "bytes": 411,
+      "bytes": 400,
       "on_demand": true
     },
     {
       "path": "reports/prior-art-research.md",
-      "bytes": 8688,
+      "bytes": 9156,
       "on_demand": true
     },
     {
       "path": "reports/release-local.json",
-      "bytes": 6166,
+      "bytes": 5929,
       "on_demand": true
     },
     {
       "path": "reports/skill-ir.json",
-      "bytes": 8655,
+      "bytes": 9164,
       "on_demand": true
     },
     {
       "path": "reports/trigger-eval.json",
-      "bytes": 9930,
+      "bytes": 11519,
       "on_demand": true
     }
   ],
