@@ -1,0 +1,15 @@
+{
+  "instruction": "判断一条工单记录是报修、保养还是其他。",
+  "constraints": "只返回报修、保养、其他中的一个标签，不解释。故障优先于计划保养。",
+  "metric": "exact",
+  "train": [
+    {"input": "输送机突然停机，申请检修。", "expected": "报修"},
+    {"input": "按月度计划更换滤芯。", "expected": "保养"},
+    {"input": "查询库房剩余的密封圈数量。", "expected": "其他"}
+  ],
+  "validation": [
+    {"input": "例行点检时发现泵体漏油，需立即处理。", "expected": "报修"},
+    {"input": "本周按计划润滑轴承，设备运行正常。", "expected": "保养"},
+    {"input": "请提供设备操作手册。", "expected": "其他"}
+  ]
+}

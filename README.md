@@ -12,6 +12,23 @@ npx skills add lhylvsea/lvsea-tishici --skill lvsea-tishici --global --copy -y
 
 安装后重新加载 Agent 客户端，再使用 `/lvsea-tishici` 或 `$lvsea-tishici` 显式触发。
 
+## 用 DSPy 自动优化提示词（可选）
+
+日常改写仍走 Lyra，不安装 DSPy 也能使用。要反复处理同类文本，可以提供一条原始指令和一组带标准答案的样例：
+
+> $lvsea-tishici 用 DSPy 离线编排包内工单分类样例，给我可复制的提示词，不调用模型。
+
+使用独立的 Python 3.10–3.15 环境，在 Skill 根目录运行：
+
+```bash
+python -m pip install -r requirements-dspy.txt
+python scripts/dspy_optimize.py evals/dspy-example.json --json
+```
+
+默认用 **LabeledFewShot** 选取最多 3 个示例，返回带 `{{input}}` 的提示词，不调用模型、不宣称提分。需要自动改写并验证时，按[样例优化说明](references/dspy-optimization.md)准备独立验证集，明确授权模型、发送范围和预算后使用 **COPRO**。只有候选多答对至少一条、且原来答对的全都保留时才替换基线，否则保留原稿。支持文本精确匹配和 JSON 比较。
+
+脚本只输出到终端。使用前先脱敏；离线稿会包含训练示例，模型评测会向指定服务发送指令和样例输入并可能计费。不要把凭据写进文件、命令行或提示词。
+
 ## 你可以这样说
 
 - “/lvsea-tishici 把下面的制造现场安全培训想法，生成适合 Claude 的中文工程化提示词。”
@@ -51,7 +68,7 @@ npx skills add lhylvsea/lvsea-tishici --skill lvsea-tishici --global --copy -y
 
 ## 本地验证
 
-在仓库根目录执行：
+维护者验证 DSPy 分支时须在同一个 Python 环境安装 `requirements-dspy.txt`。未安装时普通 Skill 可独立使用，但模型适配测试会标为跳过，不能据此宣称通过 DSPy 验收。在仓库根目录执行：
 
 ```bash
 python scripts/validate_skill.py .
@@ -112,6 +129,7 @@ python scripts/publish_skill.py . --github-user lhylvsea --repo-name lvsea-tishi
 这是独立整合实现，不是上游仓库的整库镜像：
 
 - [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master)：目标工具路由、模板库、失败模式和安全提示词原则；其公开代码按 MIT 许可证保留必要声明。
+- [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy)：通过 Python 包调用 LabeledFewShot 和 COPRO，不复制框架源码。
 - [Luban-Labs/pp](https://github.com/Luban-Labs/pp)：手动 Prompt 库索引、候选路由、正文事实源和不代编空白模板的机制；仅作语义适配。
 - [wangmian0/prompt-opt](https://github.com/wangmian0/prompt-opt)：场景判定、字段骨架、意图保真和显式优化后的停机边界；仅作语义适配。
 - [Emily2040/seedance-2.0](https://github.com/Emily2040/seedance-2.0)：Seedance 2.0 的模式、镜头、参考素材角色、连续性和反 Slop 规则；仅作视频专项路由来源。

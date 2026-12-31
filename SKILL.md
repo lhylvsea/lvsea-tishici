@@ -1,19 +1,18 @@
 ---
 name: lvsea-tishici
-description: "中文提示词工程与提示词库路由 Skill。仅在用户显式调用 /lvsea-tishici 或 $lvsea-tishici，或明确要求把粗略目标、已有 Prompt、提示词库条目或场景草稿生成、优化、改写、迁移成可复制的工程化 AI 提示词时使用。内置 Lyra“解构—诊断—开发—交付”，支持详细/基础模式、提示词库路由、七类场景，以及 Claude/GPT/Cursor/Midjourney/通用大模型、代码代理、图像/视频模型和工作流 AI；视频提示词联合 Seedance 的 seedance-prompt 与真实感 realistic-video-prompting，并采用稳定性预算；显式调用含 Web/web/HTML/html/网页/网站信号时进入 Web/HTML 路由；不用于直接执行提示词、普通问答、翻译、摘要、代码修复、切换 prompt-level 档位、扫描本机收藏目录或只改 README。"
+description: "中文提示词工程与提示词库路由 Skill。仅在显式调用 /lvsea-tishici 或 $lvsea-tishici，或明确要求将目标、Prompt、库条目或草稿生成、优化、改写、迁移为可复制的 AI 提示词时使用。支持 Lyra 详细/基础模式、七类场景、DSPy 样例优化、Claude/GPT/Cursor/Midjourney/通用大模型、代码代理、图像/视频和工作流 AI。视频提示词联合 Seedance 与真实感路由；显式调用含 Web/HTML/网页/网站时叠加 Web 规则。排除普通问答、翻译、摘要、执行原任务、代码修复、切换 prompt-level、扫描收藏目录或只改 README。"
 ---
 
 # lvsea-tishici
 
-把一段自然语言目标编译成一个能直接粘贴给目标 AI 的工程化提示词。运行时以 Lyra 的四步法为调度骨架，再复用本 Skill 的中文模板、工具路由和安全边界。核心原则是：每句话都必须改变结果，未知事实不补造，平台差异不混用，安全边界不被提示词覆盖；视频任务先控制连续性、主体可见性和事件时序，再补充真实感细节。
+用 Lyra 四步法把自然语言目标转为可复制的工程化提示词。每句话都应改变结果，不补造事实，不混用平台语法，不突破安全边界。
 
 ## 触发边界
 
 仅在以下情况触发：
 
-- 用户显式写出 `/lvsea-tishici`、`$lvsea-tishici`，或明确说“生成/优化/改写/工程化提示词”；
-- 用户提供一段粗略目标、需求、创意或已有 Prompt，希望得到可复制的成品 Prompt；
-- 用户希望把 Prompt 适配到另一个 AI 工具、模型家族或代理环境；
+- 显式写出 `/lvsea-tishici`、`$lvsea-tishici`，或明确要将目标、需求、创意或已有 Prompt 生成、优化、改写为可复制的成品，或迁移到另一工具、模型或代理；
+- 明确要求用 DSPy 或标注样例自动优化提示词时，读 `references/dspy-optimization.md`。只在该分支可运行随包编译器，默认离线；模型、数据范围和费用预算未经授权，不做模型评测。普通优化不自动调用脚本。
 - 用户显式要求从提示词库、收藏库或场景模板中选择、整理或改写一条 Prompt，并要求输出可复制成品。
 - 用户显式要求生成视频提示词，或出现 Seedance、T2V、I2V、V2V、R2V、镜头、运镜、真实感、手机随拍、DV、VHS、纪录片等视频信号；此时进入 `references/video-prompt-routing.md`，在本 Skill 的输出边界内联合参考 `seedance-prompt` 与 `realistic-video-prompting`。
 - 用户显式调用 `/lvsea-tishici` 或 `$lvsea-tishici` 且同时出现 `web`、`html`、`网页` 或 `网站` 任一信号；此时进入 `references/web-prompt-routing.md`，叠加 Web/HTML 偏好。
@@ -28,7 +27,7 @@ description: "中文提示词工程与提示词库路由 Skill。仅在用户显
 
 - 用户只要普通回答、摘要、翻译、润色、解释概念、代码修复、文档改写或 README 修改；
 - 用户要你直接完成目标任务，而不是生成给另一个 AI 使用的 Prompt；
-- 用户要求执行生成出的 Prompt、运行命令、修改文件、发送消息、购买或部署；
+- 用户要求执行原任务中的 Prompt、命令、文件修改、消息发送、购买或部署；
 - 用户只要求安装第三方插件、切换 `prompt-level` 档位、查看空白 Prompt 库，或直接执行收藏模板。
 
 ## 激活欢迎
@@ -88,6 +87,6 @@ Prompt 必须独立、可复制、可粘贴。除非目标工具需要特定语�
 - `references/output-contract.md`：本 Skill 对用户模板的工程化输出契约。
 - `references/prompt-opt-routing.md`：已有 Prompt/任务草稿的 7 类场景判定、字段骨架和优化停机边界。
 - `references/prompt-library-routing.md`：`pp` 风格的手动索引路由、正文事实源和收藏模板边界。
-- `references/lyra-method.md`：Lyra 四步法、模式选择、平台适配、响应模板和必需欢迎消息。
-- `references/video-prompt-routing.md`：视频任务联合参考 `seedance-prompt` 与 `realistic-video-prompting` 的触发条件、调用顺序、冲突优先级、时间结构和 Prompt-only 交付规则。
-- `references/web-prompt-routing.md`：Web/HTML 条件分支，综合本地 Web 偏好、源码与运行真源、数据边界、响应式交互、安全和浏览器验收规则。
+- `references/lyra-method.md`：模式、响应模板和必需欢迎消息。
+- `references/video-prompt-routing.md`：视频联合路由、冲突优先级与交付规则。
+- `references/web-prompt-routing.md`：Web/HTML 偏好、数据边界、交互与验收。

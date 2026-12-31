@@ -8,11 +8,22 @@
     "target_tool": ["Claude", "GPT", "ChatGPT", "Gemini", "Cursor", "Midjourney", "通用大模型", "目标工具"],
     "lyra_mode": ["Lyra", "详细", "基础", "超级顾问", "提示优化师"],
     "video_prompt": ["视频提示词", "视频", "Seedance", "T2V", "I2V", "V2V", "R2V", "手机随拍", "DV", "纪录片", "真实感"],
-    "web_prompt": ["web", "html", "网页", "网站"]
+    "web_prompt": ["web", "html", "网页", "网站"],
+    "dspy": ["DSPy", "标注样例"]
   },
   "description_required_concepts": ["skill", "prompt", "authoring_action", "video_prompt"],
   "negative_patterns": ["总结", "翻译", "讲解", "解释", "修复代码", "提示词模板", "只要模板", "README", "一次性答案", "参数调优", "只看提示词库"],
   "should_trigger": [
+    {
+      "text": "$lvsea-tishici 用 DSPy 离线优化工单分类提示词，不调用模型",
+      "family": "dspy-offline",
+      "min_concept_matches": 4
+    },
+    {
+      "text": "请用 DSPy 根据标注样例自动优化字段提取提示词，比较新旧版本",
+      "family": "dspy-optimization",
+      "min_concept_matches": 3
+    },
     {
       "text": "/lvsea-tishici 把下面的制造现场安全培训想法生成适合 Claude 的工程化提示词",
       "family": "explicit-command",
@@ -66,6 +77,11 @@
   ],
   "should_not_trigger": [
     {
+      "text": "DSPy 是什么？它和普通提示词有什么区别？",
+      "family": "dspy-question",
+      "expected_trigger": false
+    },
+    {
       "text": "帮我总结这份生产报告",
       "family": "summary",
       "expected_trigger": false
@@ -92,6 +108,11 @@
     }
   ],
   "near_neighbor": [
+    {
+      "text": "安装 DSPy 并检查 Python 版本",
+      "family": "dspy-install-only",
+      "expected_trigger": false
+    },
     {
       "text": "只要一个提示词模板，不要生成 Skill",
       "family": "template-only",

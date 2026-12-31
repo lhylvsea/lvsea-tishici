@@ -72,6 +72,21 @@ class PackageContractTests(unittest.TestCase):
         )
         self.assertEqual(entrypoints, ["SKILL.md"])
 
+    def test_dspy_is_a_routed_optional_dependency(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        source = next(item for item in manifest["additional_sources"] if item["name"] == "stanfordnlp/dspy")
+        self.assertRegex(source["reviewed_commit"], r"^[0-9a-f]{40}$")
+        requirement = (ROOT / "requirements-dspy.txt").read_text(encoding="utf-8")
+        self.assertIn("dspy==" + source["reviewed_version"], requirement.splitlines())
+        route = "references/dspy-optimization.md"
+        self.assertIn(route, (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        guide = (ROOT / route).read_text(encoding="utf-8")
+        for path in ("scripts/dspy_optimize.py", "evals/dspy-example.json"):
+            self.assertIn(path, guide)
+            self.assertTrue((ROOT / path).is_file())
+        self.assertIn("--allow-lm", guide)
+        self.assertIn("none by default", manifest["permissions"]["network"])
+
     def test_references_and_evaluation_fixtures_exist(self):
         for relative in (
             "USAGE.zh-CN.md",

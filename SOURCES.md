@@ -2,6 +2,7 @@
 
 | Source | Type | Use in this package |
 |---|---|---|
+| https://github.com/stanfordnlp/dspy | optional MIT Python dependency | Offline LabeledFewShot compilation and opt-in COPRO search over portable instructions |
 | https://github.com/nidhinjs/prompt-master | public MIT skill | Tool routing, prompt templates, failure patterns, memory and credential safety |
 | https://github.com/getsentry/skills/tree/main/skills/prompt-optimizer | public prompt-optimization skill | Contract-first shaping, context inventory, evaluation and residual-risk discipline |
 | https://github.com/joeseesun/qiaomu-meta-skill | upstream method | Prior-art, trigger evaluation and governed release concepts through `lvsea-zao-skill` |
@@ -28,6 +29,14 @@ For this synchronization, `Luban-Labs/pp` was reviewed at commit `7b0ea321caa9d3
 For this synchronization, `Emily2040/seedance-2.0` was reviewed at commit `4668457e560eee06e95d7fcfdf441c8c0bba802e` and `zhouwei713/seedance-prompt` at commit `f3336851c4eed8cdd6ce0f27df351611d4f751dd` on 2026-10-08. The package adopts a layered video route only: Seedance-specific mode and shot rules remain with `seedance-prompt`, while capture-source realism remains with `realistic-video-prompting`; neither upstream root entrypoint is copied into this package.
 
 ## Source Boundary and Adoption Ledger
+
+### `stanfordnlp/dspy`
+
+- Reviewed [3.5.1](https://github.com/stanfordnlp/dspy/tree/d1cc394a546c2d55ebb9a6f28e8f1703591d25e3) on 2026-12-31: [LabeledFewShot](https://github.com/stanfordnlp/dspy/blob/3.5.1/dspy/teleprompt/vanilla.py), [COPRO](https://github.com/stanfordnlp/dspy/blob/3.5.1/dspy/teleprompt/copro_optimizer.py) and [LM interface](https://github.com/stanfordnlp/dspy/blob/3.5.1/docs/docs/community/normalized-lm-api-migration.md).
+- `keep`: use the published Python package for signatures, examples, demonstration selection and instruction search.
+- `adapt`: render one portable task prompt for both scoring and export. Only the instruction is mutable; format and scope constraints stay fixed.
+- `reject`: no provider by default, model weights, saved programs, provider credentials in task data, or tool execution.
+- `invent`: disjoint inputs, a call budget and a strict held-out improvement rule. A simulated provider tests control flow, not real-world accuracy.
 
 ### `Luban-Labs/pp`
 
